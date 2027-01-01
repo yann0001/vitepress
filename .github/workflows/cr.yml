@@ -9,7 +9,6 @@ on:
     types: [opened, synchronize, labeled, ready_for_review]
     paths-ignore:
       - '.github/**'
-      - '!.github/workflows/cr.yml'
       - '__tests__/**'
       - 'art/**'
       - 'docs/**'
@@ -18,7 +17,6 @@ on:
     branches: [main]
     paths-ignore:
       - '.github/**'
-      - '!.github/workflows/cr.yml'
       - '__tests__/**'
       - 'art/**'
       - 'docs/**'
@@ -38,12 +36,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: pnpm/action-setup@v6.1.1
-      - uses: actions/setup-node@v7.2.0
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v3
+      - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 22
           cache: pnpm
       - run: pnpm install
       - run: pnpm build
-      - run: npx pkg-pr-new publish --compact --no-template --pnpm --packageManager=pnpm,npm,yarn
+      - run: npx pkg-pr-new publish --compact --no-template --pnpm
